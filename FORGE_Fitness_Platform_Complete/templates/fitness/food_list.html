@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Food database{% endblock %}
+{% block content %}
+<h1>Food database</h1>
+<form method="get" class="card" style="margin:1rem 0" data-keep="1"><div class="grid g4">
+<div><label>Search</label><input name="q" value="{{ g.q }}" placeholder="e.g. paneer"></div>
+<div><label>Category</label><select name="category"><option value="">All</option>{% for c in categories %}<option {% if g.category == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+<div><label>Diet</label><select name="diet"><option value="">Any</option><option value="vegan" {% if g.diet == 'vegan' %}selected{% endif %}>Vegan</option><option value="veg" {% if g.diet == 'veg' %}selected{% endif %}>Vegetarian</option><option value="nonveg" {% if g.diet == 'nonveg' %}selected{% endif %}>All incl. non-veg</option></select></div>
+<div><label>Max calories</label><input name="max_cal" type="number" value="{{ g.max_cal }}"></div>
+<div><label>Min protein (g)</label><input name="min_protein" type="number" value="{{ g.min_protein }}"></div>
+<div style="align-self:end"><button class="btn primary" type="submit">Search</button> <a class="btn ghost" href="{% url 'food_list' %}">Reset</a></div></div></form>
+{% if compare %}<div class="card" style="margin-bottom:1rem"><h3>Nutritional comparison</h3><div class="table-wrap"><table><tr><th>Food</th><th>Serving</th><th>kcal</th><th>Protein</th><th>Carbs</th><th>Fat</th><th>Fibre</th></tr>{% for f in compare %}<tr><td><b>{{ f.name }}</b></td><td>{{ f.serving }}</td><td>{{ f.calories }}</td><td>{{ f.protein }}</td><td>{{ f.carbs }}</td><td>{{ f.fat }}</td><td>{{ f.fiber }}</td></tr>{% endfor %}</table></div></div>{% endif %}
+<form method="get" data-keep="1"><div class="table-wrap card"><table><tr><th>Compare</th><th>Food</th><th>Category</th><th>Diet</th><th>Serving</th><th>kcal</th><th>P</th><th>C</th><th>F</th><th>Micros</th></tr>
+{% for f in foods %}<tr><td><input type="checkbox" name="compare" value="{{ f.pk }}" aria-label="Compare {{ f.name }}"></td><td><b>{{ f.name }}</b></td><td>{{ f.category }}</td><td><span class="pill">{{ f.get_diet_display }}</span></td><td>{{ f.serving }}</td><td>{{ f.calories }}</td><td>{{ f.protein }}</td><td>{{ f.carbs }}</td><td>{{ f.fat }}</td><td class="muted small">{{ f.micronutrients }}</td></tr>{% empty %}<tr><td colspan="10" class="muted">No foods match.</td></tr>{% endfor %}</table></div>
+<p style="margin-top:1rem"><button class="btn primary" type="submit">Compare selected (max 3)</button></p></form>
+{% endblock %}

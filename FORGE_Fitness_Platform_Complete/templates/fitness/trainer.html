@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Trainer analytics{% endblock %}
+{% block content %}
+<h1>Trainer / admin analytics</h1>
+<div class="grid g4"><div class="card"><h3>Registered</h3><div class="big" data-count="{{ total_users }}">0</div></div><div class="card"><h3>Onboarded</h3><div class="big" data-count="{{ onboarded }}">0</div></div><div class="card"><h3>Active (7d)</h3><div class="big" data-count="{{ active }}">0</div></div><div class="card"><h3>Avg weekly score</h3><div class="big">{{ avg_score|default:"-" }}</div></div></div>
+<div class="grid g3" style="margin-top:1rem"><div class="card"><h3>Workouts done (7d)</h3><div class="big">{{ done_week }}</div><div class="bar"><i data-w="{{ completion }}"></i></div><p class="small muted">{{ completion }}% of planned sessions · {{ meal_logs }} meals logged</p></div>
+<div class="card"><h3>Goal distribution</h3><ul class="list">{% for g, n in goals %}<li><span>{{ g }}</span><b>{{ n }}</b></li>{% empty %}<li class="muted">No data</li>{% endfor %}</ul></div>
+<div class="card"><h3>Popular exercises</h3><ul class="list">{% for p in popular %}<li><span>{{ p.exercise__name }}</span><b>{{ p.n }}</b></li>{% empty %}<li class="muted">No data</li>{% endfor %}</ul></div></div>
+<p style="margin-top:1rem"><a class="btn" href="/admin/">Open Django admin →</a></p>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}History{% endblock %}
+{% block content %}
+<h1>Workout history</h1>
+<div class="grid g2"><div class="card"><h3>Sessions</h3>{% if sessions %}<ul class="list">{% for s in sessions %}<li><a href="{% url 'session_detail' s.pk %}">{{ s.date|date:"d M" }} · {{ s.day.name|default:"Workout" }}</a><span class="muted">{% widthratio s.duration_sec 60 1 %} min · {{ s.calories }} kcal</span></li>{% endfor %}</ul>{% else %}<p class="muted">No completed workouts yet. <a href="{% url 'workout_today' %}">Start your first one</a>.</p>{% endif %}</div>
+<div class="card"><h3>Personal records</h3><ul class="list">{% for r in records %}<li><span>{{ r.get_kind_display }}{% if r.exercise %} · {{ r.exercise.name }}{% endif %}</span><b>{% if r.kind == 'duration' %}{% widthratio r.value 60 1 %} min{% elif r.kind == 'weight' %}{{ r.value|floatformat:"-1" }} kg{% else %}{{ r.value|floatformat:"-1" }}{% endif %}</b></li>{% empty %}<li class="muted">Records appear automatically as you train.</li>{% endfor %}</ul></div></div>
+{% endblock %}

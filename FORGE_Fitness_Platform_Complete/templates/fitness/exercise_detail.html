@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ e.name }}{% endblock %}
+{% block content %}
+<a class="muted small" href="{% url 'exercise_list' %}">← Library</a>
+<div class="grid g3" style="margin-top:.6rem;align-items:start"><div class="span2 stack">
+ <div><span class="pill acc">{{ e.primary_muscle }}</span> <span class="pill">{{ e.category.name }}</span> <span class="pill">{{ e.get_difficulty_display }}</span> <span class="pill">{{ e.equipment }}</span><h1 style="margin-top:.6rem">{{ e.name }}</h1></div>
+ <div class="card"><h3>How to do it</h3><p>{{ e.instructions }}</p>{% if e.media_url %}<p class="small"><a href="{{ e.media_url }}" target="_blank" rel="noopener noreferrer">Optional demo link ↗</a></p>{% else %}<p class="small muted">Tip: record one set from the side to check your form.</p>{% endif %}</div>
+ <div class="grid g2"><div class="card"><h3>Common mistakes</h3><ul>{% for m in e.mistakes_list %}<li>{{ m }}</li>{% empty %}<li class="muted">-</li>{% endfor %}</ul></div><div class="card"><h3>Safety</h3><p>{{ e.safety }}</p></div></div>
+ <div class="card"><h3>Progression</h3><p>{{ e.progression }}</p></div></div>
+ <div class="stack"><div class="card"><h3>Prescription</h3><ul class="list"><li><span>Sets</span><b>{{ e.sets }}</b></li><li><span>Reps</span><b>{{ e.reps }}</b></li>{% if e.duration_sec %}<li><span>Duration</span><b>{{ e.duration_sec }}s</b></li>{% endif %}<li><span>Rest</span><b>{{ e.rest_sec }}s</b></li><li><span>≈ kcal/min</span><b>{{ e.kcal_per_min }}</b></li><li><span>Secondary</span><b>{{ e.secondary_muscles|default:"-" }}</b></li></ul></div>
+ {% if best %}<div class="card"><h3>Your best</h3><div class="big">{{ best.weight_kg|floatformat:"-1" }} kg × {{ best.reps }}</div></div>{% endif %}
+ <div class="card"><h3>Alternatives</h3>{% for a in alts %}<a class="pill" style="margin:.2rem" href="{% url 'exercise_detail' a.pk %}">{{ a.name }}</a>{% empty %}<p class="muted small">None listed.</p>{% endfor %}</div></div></div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Nutrition{% endblock %}
+{% block content %}
+<div class="row between"><h1>Nutrition</h1><a class="btn" href="{% url 'food_list' %}">Food database</a></div>
+<div class="grid g3" style="margin:1rem 0">
+ <div class="card"><h3>Today logged</h3><div class="row">{% include "fitness/_ring.html" with id="ring-cal" pct=cal_pct val=totals.calories sub="kcal" of=p.calorie_target label="Calories" %}<div class="small"><div>Protein <b>{{ totals.protein }}</b>/{{ p.protein_g }} g</div><div>Carbs <b>{{ totals.carbs }}</b>/{{ p.carbs_g }} g</div><div>Fat <b>{{ totals.fat }}</b>/{{ p.fat_g }} g</div></div></div></div>
+ <div class="card span2"><h3>Log a meal</h3><form method="post" action="{% url 'log_meal' %}" class="row" style="align-items:end" data-keep="1">{% csrf_token %}
+  <div style="flex:2;min-width:180px"><label>Food</label><select name="food" required>{% for f in all_foods %}<option value="{{ f.pk }}">{{ f.name }} ({{ f.serving }})</option>{% endfor %}</select></div>
+  <div style="flex:1;min-width:130px"><label>Meal</label><select name="meal_type">{% for k,v in meal_choices %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+  <div style="width:90px"><label>Servings</label><input name="servings" type="number" step="0.25" min="0.25" max="10" value="1"></div><button class="btn primary" type="submit">Log</button></form>
+  {% if logs %}<ul class="list" style="margin-top:1rem">{% for l in logs %}<li><span>{{ l.get_meal_type_display }} · {{ l.food.name }} ×{{ l.servings|floatformat:"-2" }}</span><span class="row"><span class="muted">{{ l.calories }} kcal · {{ l.protein }}g P</span><form method="post" action="{% url 'delete_meal_log' l.pk %}" data-keep="1">{% csrf_token %}<button class="btn sm ghost danger" aria-label="Remove">✕</button></form></span></li>{% endfor %}</ul>{% else %}<p class="muted small" style="margin-top:1rem">Nothing logged today yet.</p>{% endif %}</div>
+</div>
+<h2>Your weekly meal plan</h2>
+{% if plan %}<div class="tabs" role="tablist" style="margin-bottom:1rem">{% for d in days %}<a class="btn sm {% if forloop.counter0 == day_index %}primary{% endif %}" href="?day={{ forloop.counter0 }}">{{ d }}</a>{% endfor %}</div>
+<p class="muted small">Plan totals for this day: <b>{{ plan_totals.calories }}</b> kcal · {{ plan_totals.protein }}g protein · {{ plan_totals.carbs }}g carbs · {{ plan_totals.fat }}g fat (target {{ plan.calories }} kcal). Week {{ plan.week_number }}.</p>
+<div class="grid auto">{% for key, label, items in meals %}<div class="card" data-reveal><h3>{{ label }}</h3>{% for i in items %}<div style="padding:.5rem 0;border-bottom:1px solid var(--line)"><b>{{ i.food.name }}</b> <span class="muted small">×{{ i.servings|floatformat:"-1" }} · {{ i.food.serving }}</span><div class="small muted">{{ i.calories }} kcal · {{ i.protein }}g P · {{ i.carbs }}g C · {{ i.fat }}g F</div>
+ <div class="row" style="margin-top:.4rem"><form method="post" action="{% url 'log_meal' %}" data-keep="1">{% csrf_token %}<input type="hidden" name="food" value="{{ i.food.pk }}"><input type="hidden" name="meal_type" value="{{ key }}"><input type="hidden" name="servings" value="{{ i.servings }}"><input type="hidden" name="from_plan" value="1"><button class="btn sm primary">Log this</button></form>
+ <button class="btn sm" type="button" data-sub="{{ i.food.pk }}" data-item="{{ i.pk }}">Swap</button></div><div class="subs small" id="subs-{{ i.pk }}"></div></div>{% empty %}<p class="muted small">No items.</p>{% endfor %}</div>{% endfor %}</div>
+{% else %}<div class="card">No diet plan yet. <a href="{% url 'settings' %}">Regenerate in settings</a>.</div>{% endif %}
+<script>
+document.querySelectorAll('[data-sub]').forEach(function(b){b.addEventListener('click',function(){var box=document.getElementById('subs-'+b.dataset.item);box.innerHTML='<div class="skeleton" style="height:40px"></div>';
+fetch('/api/substitutes/'+b.dataset.sub+'/',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){
+ box.innerHTML=d.foods.map(function(f){var t=document.createElement('span');t.textContent=f.name;return '<form method="post" action="/nutrition/swap/'+b.dataset.item+'/" data-keep="1" style="margin-top:.3rem"><input type="hidden" name="csrfmiddlewaretoken" value="'+csrf()+'"><input type="hidden" name="food" value="'+f.id+'"><button class="btn sm ghost" style="text-align:left">↔ '+t.innerHTML+' <span class="muted">'+f.calories+' kcal · '+f.protein+'g P</span></button></form>'}).join('')||'<span class="muted">No substitutes.</span>';});});});
+</script>
+{% endblock %}

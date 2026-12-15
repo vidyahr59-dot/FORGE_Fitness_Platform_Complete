@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Exercise library{% endblock %}
+{% block content %}
+<div class="row between"><h1>Exercise library</h1><a class="btn" href="{% url 'muscles' %}">Muscle explorer</a></div>
+<form method="get" class="card" style="margin:1rem 0" data-keep="1"><div class="grid g4">
+<div><label>Search</label><input name="q" value="{{ g.q }}" placeholder="e.g. squat"></div>
+<div><label>Muscle</label><select name="muscle"><option value="">All</option>{% for m in muscles %}<option value="{{ m }}" {% if g.muscle == m %}selected{% endif %}>{{ m|title }}</option>{% endfor %}</select></div>
+<div><label>Equipment</label><select name="equipment"><option value="">All</option>{% for k,v in equipment %}<option value="{{ k }}" {% if g.equipment == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+<div><label>Difficulty</label><select name="difficulty"><option value="">All</option>{% for k,v in levels %}<option value="{{ k }}" {% if g.difficulty == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+<div><label>Goal</label><select name="goal"><option value="">All</option>{% for k,v in goals %}<option value="{{ k }}" {% if g.goal == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+<div><label>Location</label><select name="location"><option value="">Any</option><option value="home" {% if g.location == 'home' %}selected{% endif %}>Home</option><option value="gym" {% if g.location == 'gym' %}selected{% endif %}>Gym</option></select></div>
+<div><label>Category</label><select name="category"><option value="">All</option>{% for c in categories %}<option value="{{ c.slug }}" {% if g.category == c.slug %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+<div style="align-self:end"><button class="btn primary" type="submit">Filter</button> <a class="btn ghost" href="{% url 'exercise_list' %}">Reset</a></div></div></form>
+<p class="muted small">{{ count }} exercise{{ count|pluralize }}</p>
+<div class="grid auto">{% for e in exercises %}<a class="card hover" href="{% url 'exercise_detail' e.pk %}" data-reveal><span class="pill acc">{{ e.primary_muscle }}</span> <span class="pill">{{ e.difficulty }}</span><h3 style="margin:.7rem 0 .2rem;text-transform:none;letter-spacing:0;color:var(--text);font-size:1.1rem">{{ e.name }}</h3><p class="muted small" style="margin:0">{{ e.category.name }} · {{ e.equipment }} · {{ e.sets }}×{{ e.reps }}</p></a>{% empty %}<div class="card">No exercises match those filters.</div>{% endfor %}</div>
+{% endblock %}

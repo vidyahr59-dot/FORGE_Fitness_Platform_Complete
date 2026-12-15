@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Learn{% endblock %}
+{% block content %}
+<h1>Learn</h1><p class="muted">Beginner-friendly guides - free and local.</p>
+<div class="grid auto" style="margin-top:1.5rem">{% for a in articles %}<a class="card hover" href="{% url 'education_detail' a.slug %}" data-reveal><span class="pill acc">{{ a.topic }}</span><h3 style="margin:.8rem 0 .3rem;text-transform:none;letter-spacing:0;color:var(--text);font-size:1.15rem">{{ a.title }}</h3><p class="muted small">{{ a.summary }}</p><span class="small muted">{{ a.read_minutes }} min read</span></a>{% endfor %}</div>
+{% endblock %}

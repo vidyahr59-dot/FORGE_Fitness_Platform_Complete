@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{ day.name }}{% endblock %}
+{% block content %}
+<a class="muted small" href="{% url 'workout_today' %}">← Week plan</a>
+<div class="row between"><div><h1>{{ day.name }}</h1><p class="muted">{{ day.focus }} · ≈{{ day.estimated_minutes }} min · difficulty {{ day.difficulty }}</p></div>
+<form method="post" action="{% url 'workout_start' day.pk %}">{% csrf_token %}<button class="btn primary lg" type="submit" data-magnetic>Start workout →</button></form></div>
+<div class="stack" style="margin-top:1.5rem">{% for we in items %}<div class="card" data-reveal><div class="row between"><div><span class="pill {% if we.is_warmup %}{% else %}acc{% endif %}">{{ we.exercise.primary_muscle }}</span> <b style="font-size:1.1rem">{{ we.exercise.name }}</b></div><span class="muted">{{ we.sets }} × {{ we.reps }} · rest {{ we.rest_sec }}s{% if we.target_weight %} · {{ we.target_weight|floatformat:"-1" }} kg{% endif %}</span></div>
+{% if we.intensity_note %}<p class="small muted" style="margin:.5rem 0 0">{{ we.intensity_note }}</p>{% endif %}
+<details style="margin-top:.6rem"><summary class="small">Instructions, mistakes &amp; safety</summary><p class="small">{{ we.exercise.instructions }}</p>{% if we.exercise.mistakes_list %}<p class="small"><b>Common mistakes:</b> {{ we.exercise.mistakes_list|join:" · " }}</p>{% endif %}<p class="small"><b>Safety:</b> {{ we.exercise.safety }}</p><a class="small" href="{% url 'exercise_detail' we.exercise.pk %}">Full exercise page →</a></details></div>{% endfor %}</div>
+{% endblock %}

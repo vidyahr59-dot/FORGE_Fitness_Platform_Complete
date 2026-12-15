@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Onboarding{% endblock %}
+{% block body %}
+<div class="auth" style="align-items:start;padding-top:3rem"><div class="layer"><div class="orb a"></div><div class="orb b"></div></div>
+<div class="ob-wrap" style="width:100%"><a href="/" class="brand" style="margin-bottom:1.5rem"><i></i>FORGE</a>
+<div class="ob-steps" aria-label="Progress">{% for s in steps %}<i class="{% if forloop.counter < step %}done{% elif forloop.counter == step %}cur{% endif %}"></i>{% endfor %}</div>
+<p class="muted small">Step {{ step }} of {{ total }} · your answers save automatically - you can leave and resume.</p>
+<div class="card glass ob-card"><h1 style="font-size:2rem">{{ title }}</h1>
+{% if messages %}{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}{% endif %}
+<form method="post" novalidate>{% csrf_token %}
+{% for f in form %}<div class="field {% if f.name == 'equipment' %}cb-list{% endif %}"><label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% if f.help_text %}<div class="helptext">{{ f.help_text }}</div>{% endif %}{{ f.errors }}</div>{% endfor %}
+<div class="row between" style="margin-top:1.5rem">{% if step > 1 %}<a class="btn" href="{% url 'onboarding_step' step=step|add:'-1' %}">← Back</a>{% else %}<span></span>{% endif %}<button class="btn primary lg" type="submit">{% if step == total %}Build my plan →{% else %}Continue →{% endif %}</button></div>
+</form></div>
+<p class="small muted" style="margin-top:1rem">Estimates only - not medical advice. Under 18 or with a medical condition? Speak to a doctor first.</p></div></div>
+{% endblock %}

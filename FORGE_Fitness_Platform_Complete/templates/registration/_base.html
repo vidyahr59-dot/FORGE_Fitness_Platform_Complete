@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Account{% endblock %}
+{% block body %}
+<div class="auth"><div class="layer"><div class="orb a"></div><div class="orb b"></div><div class="gridbg"></div></div>
+<div class="card glass" data-reveal>
+<a href="{% url 'landing' %}" class="brand" style="margin-bottom:1.5rem"><i></i>FORGE</a>
+{% block inner %}{% endblock %}
+</div></div>
+{% endblock %}

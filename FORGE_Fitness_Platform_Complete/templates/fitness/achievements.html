@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Achievements{% endblock %}
+{% block content %}
+<h1>Achievements</h1>
+<div class="grid g3"><div class="card"><h3>Level {{ p.level }}</h3><div class="big grad-text">{{ p.xp }} XP</div><div class="bar" style="margin:.6rem 0"><i data-w="{{ p.level_pct }}"></i></div><p class="small muted">{{ p.level_ceiling }} XP for next level</p></div>
+<div class="card"><h3>🔥 Current streak</h3><div class="big">{{ streak }} days</div><p class="small muted">Longest: {{ longest }} days</p></div>
+<div class="card"><h3>Healthy habits</h3><p class="small muted" style="margin:0">XP rewards consistency, logging and recovery. Rest days never break your progress.</p></div></div>
+<h2 style="margin-top:2rem">Badges</h2>
+<div class="grid auto">{% for a, got in ach %}<div class="card badge-tile {% if got %}got{% endif %}" data-reveal><span class="em">{{ a.icon }}</span><b>{{ a.name }}</b><p class="small muted">{{ a.description }}</p>{% if got %}<span class="pill ok">Unlocked {{ got.unlocked_at|date:"d M" }}</span>{% else %}<span class="pill">+{{ a.xp }} XP</span>{% endif %}</div>{% endfor %}</div>
+<h2 style="margin-top:2rem">Challenges</h2>
+<div class="grid g2"><div class="card"><h3>Yours</h3>{% for uc in mine %}<div style="margin-bottom:.8rem"><div class="row between"><b>{{ uc.challenge.name }}</b>{% if uc.completed %}<span class="pill ok">Done +{{ uc.challenge.xp }} XP</span>{% else %}<span class="muted small">{{ uc.progress }}/{{ uc.challenge.target }}</span>{% endif %}</div><div class="bar"><i data-w="{% widthratio uc.progress uc.challenge.target 100 %}"></i></div></div>{% empty %}<p class="muted">Join a challenge →</p>{% endfor %}</div>
+<div class="card"><h3>Available</h3>{% for c in avail %}<div class="row between" style="margin-bottom:.8rem"><div><b>{{ c.name }}</b><div class="small muted">{{ c.description }} · +{{ c.xp }} XP</div></div><form method="post" action="{% url 'join_challenge' c.pk %}">{% csrf_token %}<button class="btn sm primary">Join</button></form></div>{% empty %}<p class="muted">You've joined everything available.</p>{% endfor %}</div></div>
+{% endblock %}

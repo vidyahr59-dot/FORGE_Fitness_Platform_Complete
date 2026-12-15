@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load static %}{% block title %}Progress{% endblock %}
+{% block content %}
+<h1>Progress &amp; analytics</h1>
+<div class="card"><div class="row between"><h2 id="chart-title" style="margin:0">Weight</h2><div class="tabs" id="range-tabs"><button class="btn sm" data-r="7">7d</button><button class="btn sm on" data-r="30">30d</button><button class="btn sm" data-r="90">90d</button><button class="btn sm" data-r="all">All</button></div></div>
+<div class="tabs" id="chart-tabs" data-first="weight" style="margin:1rem 0">{% for k, l in metrics %}<button class="btn sm {% if forloop.first %}on{% endif %}" data-m="{{ k }}">{{ l }}</button>{% endfor %}</div>
+<div class="chart-box"><canvas id="chart-canvas" aria-label="Progress chart" role="img"></canvas></div></div>
+<div class="grid g3" style="margin-top:1rem">
+ <div class="card"><h3>🏆 Heaviest lifts</h3><ul class="list">{% for r in recs.lift %}<li><span>{{ r.exercise.name }}</span><b>{{ r.value|floatformat:"-1" }} kg</b></li>{% empty %}<li class="muted">Log weighted sets to see records.</li>{% endfor %}</ul></div>
+ <div class="card"><h3>💪 Most reps</h3><ul class="list">{% for r in recs.reps %}<li><span>{{ r.exercise.name }}</span><b>{{ r.value|floatformat:0 }}</b></li>{% empty %}<li class="muted">No rep records yet.</li>{% endfor %}</ul></div>
+ <div class="card"><h3>⭐ Bests</h3><ul class="list"><li><span>Longest workout</span><b>{% if recs.duration %}{% widthratio recs.duration.value 60 1 %} min{% else %}-{% endif %}</b></li><li><span>Longest streak</span><b>{% if recs.streak %}{{ recs.streak.value|floatformat:0 }} days{% else %}-{% endif %}</b></li><li><span>Highest weekly score</span><b>{% if recs.score %}{{ recs.score.value|floatformat:0 }}{% else %}-{% endif %}</b></li></ul></div>
+</div>
+{% if goal %}<div class="card" style="margin-top:1rem"><h3>Goal milestones</h3><ul class="list">{% for m in goal.milestones.all %}<li><span>{% if m.reached %}✅{% else %}⬜{% endif %} {{ m.title }}</span><span class="muted">{{ m.target_date|date:"d M Y" }}</span></li>{% endfor %}</ul></div>{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/charts.js' %}"></script>{% endblock %}

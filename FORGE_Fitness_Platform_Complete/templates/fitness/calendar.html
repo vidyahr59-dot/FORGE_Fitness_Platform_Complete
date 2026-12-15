@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Calendar{% endblock %}
+{% block content %}
+<div class="row between"><h1>{{ title }}</h1><div class="row"><a class="btn sm" href="?y={{ prev.year }}&m={{ prev.month }}">← Prev</a><a class="btn sm" href="?y={{ next.year }}&m={{ next.month }}">Next →</a></div></div>
+<p class="small muted">🏋 workout · 🍽 meals · ⚖ weight · 💧 water · 👟 steps · 🧭 assessment · 🏅 badge</p>
+<div class="cal" style="margin-top:1rem">{% for h in "MTWTFSS" %}<div class="h">{{ h }}</div>{% endfor %}
+{% for w in weeks %}{% for c in w %}<div class="d {% if not c.in %}out{% endif %} {% if c.today %}today{% endif %}"><b>{{ c.d.day }}</b><div class="dots">{% if c.data.workout %}<span title="Workout">🏋</span>{% endif %}{% if c.data.meal %}<span title="Meals">🍽</span>{% endif %}{% if c.data.weight %}<span title="Weight">⚖</span>{% endif %}{% if c.data.water %}<span title="Water">💧</span>{% endif %}{% if c.data.steps %}<span title="Steps">👟</span>{% endif %}{% if c.data.assessment %}<span title="Assessment">🧭</span>{% endif %}{% if c.data.badge %}<span title="Achievement">🏅</span>{% endif %}</div></div>{% endfor %}{% endfor %}</div>
+{% endblock %}

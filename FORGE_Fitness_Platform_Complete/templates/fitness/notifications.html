@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Notifications{% endblock %}
+{% block content %}
+<h1>Notifications &amp; reminders</h1>
+<div class="card" style="margin-bottom:1rem"><h3>Browser reminders (free, local)</h3><p class="muted">Workout, meals, water, sleep, weigh-in and weekly-assessment reminders are fired by your browser while FORGE is open. Choose times in <a href="{% url 'settings' %}">Settings</a>.</p><button class="btn primary" id="enable-reminders" type="button">Enable browser notifications</button></div>
+<div class="card"><h3>Inbox</h3><ul class="list">{% for n in items %}<li><span><b>{{ n.title }}</b><br><span class="muted small">{{ n.body }}</span></span><span class="muted small">{{ n.created_at|date:"d M H:i" }}</span></li>{% empty %}<li class="muted">Nothing here yet.</li>{% endfor %}</ul></div>
+{% endblock %}

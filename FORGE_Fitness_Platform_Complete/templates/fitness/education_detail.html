@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}{{ a.title }}{% endblock %}
+{% block content %}
+<a class="muted small" href="{% url 'education_list' %}">← All guides</a><span class="pill acc" style="margin-left:.6rem">{{ a.topic }}</span><h1 style="margin-top:.8rem">{{ a.title }}</h1><p class="muted">{{ a.read_minutes }} min read</p>
+<article class="prose">{% for para in a.body.splitlines %}{% if para %}<p>{{ para }}</p>{% endif %}{% endfor %}</article>
+<p class="card small muted" style="max-width:70ch">General information only - not medical advice.</p>
+{% endblock %}

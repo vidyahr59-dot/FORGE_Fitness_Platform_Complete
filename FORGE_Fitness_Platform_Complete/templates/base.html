@@ -1,0 +1,54 @@
+{% load static %}<!doctype html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{% block title %}FORGE{% endblock %} · FORGE Fitness OS</title>
+<meta name="description" content="FORGE - a personal fitness operating system: assess, plan, train, eat, track and adapt.">
+<meta name="theme-color" content="#06080c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c6ff3d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+{% block head %}{% endblock %}
+</head>
+<body data-auth="{% if user.is_authenticated %}1{% else %}0{% endif %}">
+<a class="skip" href="#main">Skip to content</a>
+{% block body %}
+{% with u=request.resolver_match.url_name %}
+<div class="shell" {% if not user.is_authenticated %}style="grid-template-columns:1fr"{% endif %}>
+ {% if user.is_authenticated %}<aside class="side" aria-label="Primary">
+  <a href="{% url 'dashboard' %}" class="brand"><i></i>FORGE</a>
+  <nav class="nav">
+   <a href="{% url 'dashboard' %}" class="{% if u == 'dashboard' %}on{% endif %}"><span class="ic">◉</span><span class="lbl">Dashboard</span></a>
+   <a href="{% url 'workout_today' %}" class="{% if 'workout' in u %}on{% endif %}"><span class="ic">🏋</span><span class="lbl">Workouts</span></a>
+   <a href="{% url 'nutrition' %}" class="{% if u == 'nutrition' or u == 'food_list' %}on{% endif %}"><span class="ic">🥗</span><span class="lbl">Nutrition</span></a>
+   <a href="{% url 'track' %}" class="{% if u == 'track' %}on{% endif %}"><span class="ic">＋</span><span class="lbl">Track</span></a>
+   <a href="{% url 'progress' %}" class="{% if u == 'progress' %}on{% endif %}"><span class="ic">📈</span><span class="lbl">Progress</span></a>
+   <a href="{% url 'assessment_list' %}" class="more {% if 'assessment' in u %}on{% endif %}"><span class="ic">🧭</span><span class="lbl">Weekly</span></a>
+   <a href="{% url 'achievements' %}" class="more {% if u == 'achievements' %}on{% endif %}"><span class="ic">🏅</span><span class="lbl">Achievements</span></a>
+   <a href="{% url 'exercise_list' %}" class="more {% if 'exercise' in u or u == 'muscles' %}on{% endif %}"><span class="ic">📚</span><span class="lbl">Exercises</span></a>
+   <a href="{% url 'calendar' %}" class="more {% if u == 'calendar' %}on{% endif %}"><span class="ic">🗓</span><span class="lbl">Calendar</span></a>
+   <a href="{% url 'photos' %}" class="more {% if u == 'photos' %}on{% endif %}"><span class="ic">📷</span><span class="lbl">Photos</span></a>
+   <a href="{% url 'education_list' %}" class="more {% if 'education' in u %}on{% endif %}"><span class="ic">🎓</span><span class="lbl">Learn</span></a>
+   {% if user.is_staff %}<a href="{% url 'trainer' %}" class="more"><span class="ic">🛠</span><span class="lbl">Trainer</span></a>{% endif %}
+  </nav>
+  <div class="foot">
+   <div class="small muted">Lv {{ user.profile.level }} · {{ user.profile.xp }} XP</div>
+   <div class="bar"><i data-w="{{ user.profile.level_pct }}"></i></div>
+   <a class="btn sm" href="{% url 'notifications' %}">🔔 Notifications</a>
+   <a class="btn sm" href="{% url 'settings' %}">⚙ Settings</a>
+   <button class="btn sm ghost" id="theme-toggle" type="button">◐ Theme</button>
+   <form method="post" action="{% url 'logout' %}" data-keep="1">{% csrf_token %}<button class="btn sm ghost" style="width:100%">Log out</button></form>
+  </div>
+ </aside>{% endif %}
+ <main id="main" class="main">
+  <div class="topbar"><a href="{% url 'landing' %}" class="brand"><i></i>FORGE</a>{% if user.is_authenticated %}<a href="{% url 'settings' %}" class="btn sm">⚙</a>{% else %}<a href="{% url 'login' %}" class="btn sm">Log in</a>{% endif %}</div>
+  {% if messages %}<div class="msgs" role="status">{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+ </main>
+</div>
+{% endwith %}
+{% endblock %}
+<script id="fx-data" type="application/json">{{ fx_json|safe }}</script>
+<script src="{% static 'js/animations.js' %}"></script>
+<script src="{% static 'js/main.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

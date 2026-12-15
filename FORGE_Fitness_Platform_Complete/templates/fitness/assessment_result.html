@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Your assessment{% endblock %}
+{% block content %}
+<p class="pill acc">ASSESSMENT COMPLETE</p><h1 data-split-text>Here's where you are, {{ p.display_name }}.</h1>
+<div class="grid g4" style="margin:2rem 0">
+ <div class="card" data-reveal><h3>BMI</h3><div class="big" data-count="{{ est.bmi }}" data-decimals="1">0</div><small class="muted">{{ est.bmi_category }}</small></div>
+ <div class="card" data-reveal style="--d:.1s"><h3>BMR</h3><div class="big" data-count="{{ est.bmr }}">0</div><small class="muted">kcal/day at rest</small></div>
+ <div class="card" data-reveal style="--d:.2s"><h3>Maintenance (TDEE)</h3><div class="big" data-count="{{ est.tdee }}">0</div><small class="muted">kcal/day</small></div>
+ <div class="card" data-reveal style="--d:.3s"><h3>Daily target</h3><div class="big grad-text" data-count="{{ est.macros.calories }}">0</div><small class="muted">kcal/day</small></div>
+</div>
+<div class="grid g2">
+ <div class="card" data-reveal><h3>Recommended goal</h3><div class="big grad-text">{{ goal_label }}</div><p class="muted">Chosen from your BMI, experience and stated goal. Target weight <b>{{ est.target_weight }} kg</b>, roughly <b>{{ est.weeks }} weeks</b> at a sustainable pace.</p>
+  <h3 style="margin-top:1.5rem">Milestones</h3><ul class="list">{% for m in est.milestones %}<li><span>{{ m.title }}</span><span class="muted">{{ m.date|date:"d M Y" }}</span></li>{% endfor %}</ul></div>
+ <div class="card" data-reveal style="--d:.1s"><h3>Daily macros</h3><div class="row" style="justify-content:space-around">
+  {% include "fitness/_ring.html" with id="r-p" pct=100 val=est.macros.protein_g sub="g protein" color="#c6ff3d" label="Protein" %}
+  {% include "fitness/_ring.html" with id="r-c" pct=100 val=est.macros.carbs_g sub="g carbs" color="#35d6ff" label="Carbs" %}
+  {% include "fitness/_ring.html" with id="r-f" pct=100 val=est.macros.fat_g sub="g fat" color="#ff7a3d" label="Fat" %}</div>
+  <p class="muted small" style="margin-top:1rem">Water target ≈ {{ p.water_target_ml }} ml/day · step target {{ p.steps_target }}.</p></div>
+</div>
+<p class="card small muted" style="margin-top:1rem">⚠ {{ disclaimer }}</p>
+<p style="margin-top:2rem"><a class="btn primary lg" href="{% url 'dashboard' %}" data-magnetic>Open my dashboard →</a> <a class="btn" href="{% url 'workout_today' %}">See my workout plan</a></p>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block title %}Muscle explorer{% endblock %}
+{% block content %}
+<h1>Muscle explorer</h1><p class="muted">Tap a muscle to see exercises that train it.</p>
+<div class="grid g2" style="align-items:start">
+ <div class="card"><div class="row" style="justify-content:space-around">
+  <figure style="margin:0;text-align:center"><svg class="muscle-svg" viewBox="0 0 160 320" width="200" role="group" aria-label="Front view">
+   <circle cx="80" cy="26" r="18" style="fill:var(--surface2);cursor:default"/>
+   <ellipse class="m" data-muscle="shoulders" cx="44" cy="62" rx="14" ry="12" tabindex="0"/><ellipse class="m" data-muscle="shoulders" cx="116" cy="62" rx="14" ry="12" tabindex="0"/>
+   <rect class="m" data-muscle="chest" x="52" y="56" width="56" height="34" rx="14" tabindex="0"/>
+   <rect class="m" data-muscle="biceps" x="22" y="76" width="18" height="52" rx="9" tabindex="0"/><rect class="m" data-muscle="biceps" x="120" y="76" width="18" height="52" rx="9" tabindex="0"/>
+   <rect class="m" data-muscle="core" x="58" y="94" width="44" height="64" rx="12" tabindex="0"/>
+   <rect class="m" data-muscle="quads" x="50" y="164" width="26" height="80" rx="12" tabindex="0"/><rect class="m" data-muscle="quads" x="84" y="164" width="26" height="80" rx="12" tabindex="0"/>
+   <rect class="m" data-muscle="calves" x="52" y="250" width="20" height="58" rx="10" tabindex="0"/><rect class="m" data-muscle="calves" x="88" y="250" width="20" height="58" rx="10" tabindex="0"/></svg><figcaption class="small muted">Front</figcaption></figure>
+  <figure style="margin:0;text-align:center"><svg class="muscle-svg" viewBox="0 0 160 320" width="200" role="group" aria-label="Back view">
+   <circle cx="80" cy="26" r="18" style="fill:var(--surface2);cursor:default"/>
+   <rect class="m" data-muscle="back" x="50" y="56" width="60" height="64" rx="16" tabindex="0"/>
+   <rect class="m" data-muscle="triceps" x="22" y="76" width="18" height="52" rx="9" tabindex="0"/><rect class="m" data-muscle="triceps" x="120" y="76" width="18" height="52" rx="9" tabindex="0"/>
+   <rect class="m" data-muscle="glutes" x="52" y="124" width="56" height="38" rx="16" tabindex="0"/>
+   <rect class="m" data-muscle="hamstrings" x="50" y="166" width="26" height="78" rx="12" tabindex="0"/><rect class="m" data-muscle="hamstrings" x="84" y="166" width="26" height="78" rx="12" tabindex="0"/>
+   <rect class="m" data-muscle="calves" x="52" y="250" width="20" height="58" rx="10" tabindex="0"/><rect class="m" data-muscle="calves" x="88" y="250" width="20" height="58" rx="10" tabindex="0"/></svg><figcaption class="small muted">Back</figcaption></figure></div></div>
+ <div class="card" id="muscle-out" aria-live="polite"><p class="muted">Select a muscle on the body.</p></div></div>
+<script>
+(function(){var out=document.getElementById('muscle-out');
+function pick(el){document.querySelectorAll('.muscle-svg .m').forEach(function(x){x.classList.toggle('sel',x.dataset.muscle===el.dataset.muscle)});
+ out.innerHTML='<div class="skeleton" style="height:120px"></div>';
+ fetch('/api/muscle/'+encodeURIComponent(el.dataset.muscle)+'/',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){
+  var h='<h2 style="text-transform:capitalize">'+d.muscle+'</h2>'; if(!d.exercises.length)h+='<p class="muted">No exercises found.</p>';
+  d.exercises.forEach(function(e){var a=document.createElement('a');a.textContent=e.name;h+='<a class="card hover" style="display:block;margin:.5rem 0;padding:.9rem" href="/exercises/'+e.id+'/"><b>'+a.innerHTML+'</b><span class="pill" style="margin-left:.5rem">'+e.equipment+'</span><div class="small muted">'+e.sets+' × '+e.reps+' · '+e.difficulty+'</div></a>'});
+  out.innerHTML=h});}
+document.querySelectorAll('.muscle-svg .m').forEach(function(el){el.addEventListener('click',function(){pick(el)});el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(el)}});el.setAttribute('role','button');el.setAttribute('aria-label',el.dataset.muscle)});})();
+</script>
+{% endblock %}

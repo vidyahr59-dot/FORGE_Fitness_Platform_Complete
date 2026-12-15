@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Session{% endblock %}
+{% block content %}
+<a class="muted small" href="{% url 'workout_history' %}">← History</a><h1>{{ s.day.name|default:"Workout" }}</h1><p class="muted">{{ s.date|date:"l, j F Y" }}</p>
+<div class="grid g4"><div class="card"><h3>Duration</h3><div class="big">{% widthratio s.duration_sec 60 1 %} min</div></div><div class="card"><h3>Volume</h3><div class="big">{{ s.total_volume|floatformat:0 }} kg</div></div><div class="card"><h3>Calories (est.)</h3><div class="big">{{ s.calories }}</div></div><div class="card"><h3>Sets</h3><div class="big">{{ s.sets.count }}</div></div></div>
+<div class="stack" style="margin-top:1.5rem">{% for name, sets in groups.items %}<div class="card"><b>{{ name }}</b><div class="table-wrap"><table><tr><th>Set</th><th>Reps</th><th>Weight</th><th>RPE</th></tr>{% for sl in sets %}<tr><td>{{ sl.set_number }}</td>{% if sl.skipped %}<td colspan="3" class="muted">skipped</td>{% else %}<td>{{ sl.reps }}</td><td>{{ sl.weight_kg|floatformat:"-1" }} kg</td><td>{{ sl.rpe|default:"-" }}</td>{% endif %}</tr>{% endfor %}</table></div></div>{% empty %}<p class="muted">No sets recorded.</p>{% endfor %}</div>
+{% endblock %}

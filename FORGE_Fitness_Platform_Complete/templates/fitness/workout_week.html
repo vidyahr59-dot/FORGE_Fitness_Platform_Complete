@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Workouts{% endblock %}
+{% block content %}
+<div class="row between"><div><h1>Your week</h1>{% if plan %}<p class="muted">Week {{ plan.week_number }} · {{ plan.notes }}</p>{% endif %}</div><a class="btn" href="{% url 'workout_history' %}">History &amp; records</a></div>
+{% if plan %}
+{% if plan.adaptation_notes %}<div class="card" style="margin:1rem 0"><h3>How this week was adapted from your last assessment</h3><ul>{% for n in plan.adaptation_notes %}<li>{{ n }}</li>{% endfor %}</ul></div>{% endif %}
+<div class="grid auto" style="margin-top:1rem">{% for d in plan.days.all %}
+ <div class="card hover {% if d.pk in done_ids %}glass{% endif %}" data-reveal data-tilt style="--d:{{ forloop.counter0|stringformat:'d' }}0ms">
+  <div class="row between"><span class="pill {% if d.weekday == dow %}acc{% endif %}">{% for w in weekdays %}{% if forloop.counter0 == d.weekday %}{{ w }}{% endif %}{% endfor %}{% if d.weekday == dow %} · today{% endif %}</span>{% if d.pk in done_ids %}<span class="pill ok">✓ done</span>{% endif %}</div>
+  <h2 style="margin:.8rem 0 .2rem;font-size:1.4rem">{{ d.name }}</h2><p class="muted small">{{ d.focus }} · ≈{{ d.estimated_minutes }} min</p>
+  <div class="row"><a class="btn sm" href="{% url 'workout_day' d.pk %}">Details</a>{% if d.pk not in done_ids %}<form method="post" action="{% url 'workout_start' d.pk %}">{% csrf_token %}<button class="btn sm primary" type="submit">Start</button></form>{% endif %}</div></div>{% endfor %}</div>
+{% else %}<div class="card"><p>No plan yet. Finish onboarding to generate one.</p><a class="btn primary" href="{% url 'onboarding' %}">Continue onboarding</a></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Week {{ a.week_number }}{% endblock %}
+{% block content %}
+<a class="muted small" href="{% url 'assessment_list' %}">← All assessments</a>
+<h1>Week {{ a.week_number }} assessment</h1><p class="muted">{{ a.start_date|date:"d M" }} - {{ a.end_date|date:"d M Y" }}</p>
+<div class="grid g3"><div class="card" style="display:grid;place-items:center">{% include "fitness/_ring.html" with id="ov" pct=a.overall val=a.overall sub="overall" label="Overall score" %}</div>
+<div class="card span2"><div class="grid g2">{% for n, v in scores %}<div><div class="row between small"><span>{{ n }}</span><b>{{ v }}</b></div><div class="bar"><i data-w="{{ v }}"></i></div></div>{% endfor %}</div></div></div>
+<div class="grid g2" style="margin-top:1rem"><div class="card"><h3>✅ What went well</h3><ul>{% for x in a.did_well %}<li>{{ x }}</li>{% endfor %}</ul></div><div class="card"><h3>⚠ To improve</h3><ul>{% for x in a.improve %}<li>{{ x }}</li>{% endfor %}</ul></div></div>
+<div class="card" style="margin-top:1rem;border-color:rgba(198,255,61,.35)"><h3>🔁 How next week was adapted</h3><ul>{% for x in a.adaptations %}<li>{{ x }}</li>{% endfor %}</ul><p><b>Next week's focus:</b> {{ a.next_focus }}</p><a class="btn primary" href="{% url 'workout_today' %}">See adapted plan →</a> <a class="btn" href="{% url 'nutrition' %}">See adapted meals</a></div>
+<div class="card" style="margin-top:1rem"><h3>Raw metrics</h3><div class="grid g4 small">{% for k, v in a.metrics.items %}<div><span class="muted">{{ k }}</span><br><b>{{ v|default_if_none:"-" }}</b></div>{% endfor %}</div></div>
+{% endblock %}

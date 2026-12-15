@@ -1,0 +1,78 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Your personal fitness operating system{% endblock %}
+{% block head %}<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>{% endblock %}
+{% block body %}
+<div class="land">
+<header class="nav-top"><a class="brand" href="#top"><i></i>FORGE</a>
+ <nav class="row"><a class="btn sm ghost" href="{% url 'education_list' %}">Learn</a><a class="btn sm ghost" href="{% url 'login' %}">Log in</a><a class="btn sm primary" href="{% url 'register' %}" data-magnetic>Start free</a></nav></header>
+<main id="main">
+<section class="hero" id="top">
+ <div class="layer" data-depth=".02"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+ <div class="layer" data-depth=".05"><div class="gridbg"></div></div>
+ <div class="hero-art" data-depth=".03" aria-hidden="true"><svg viewBox="0 0 600 600" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff3d"/><stop offset="1" stop-color="#35d6ff"/></linearGradient></defs>
+  <circle cx="300" cy="300" r="280" stroke="url(#g)" stroke-opacity=".35" stroke-dasharray="3 12"/><circle cx="300" cy="300" r="220" stroke="url(#g)" stroke-opacity=".5"/><circle cx="300" cy="300" r="160" stroke="url(#g)" stroke-opacity=".25" stroke-dasharray="40 14"/>
+  <path d="M120 300h70l30-80 50 160 40-110 25 30h145" stroke="url(#g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/></svg></div>
+ <div style="position:relative">
+  <p class="pill acc" data-reveal>ASSESS · TRAIN · EAT · TRACK · ADAPT</p>
+  <h1 data-split-text>Build the body your data says you can.</h1>
+  <p class="lead" data-reveal style="--d:.2s">FORGE is a personal fitness operating system. It measures where you are, writes your training and meals, coaches you from real behaviour and rewrites next week from this week's results. Free, local, no AI subscription.</p>
+  <div class="row cta-row" style="justify-content:center;--d:.3s" data-reveal><a class="btn primary lg" href="{% url 'register' %}" data-magnetic>START YOUR FITNESS JOURNEY →</a><a class="btn lg" href="#story" data-magnetic>Explore how it works</a></div>
+  <div class="stats" data-reveal><div class="stat"><b data-count="{{ stats.exercises }}">0</b><span class="muted small">exercises</span></div><div class="stat"><b data-count="{{ stats.foods }}">0</b><span class="muted small">foods (Indian-first)</span></div><div class="stat"><b data-count="{{ stats.articles }}">0</b><span class="muted small">guides</span></div><div class="stat"><b data-count="0">0</b><span class="muted small">paid APIs</span></div></div>
+ </div>
+ <div class="float-card glass" style="left:6%;top:30%" data-depth=".08">🔥 <b>12-day streak</b><br><span class="muted">sample preview</span></div>
+ <div class="float-card glass" style="right:7%;top:38%;animation-delay:-2s" data-depth=".1">🏆 <b>New PR</b> · Squat 80 kg<br><span class="muted">sample preview</span></div>
+ <div class="float-card glass" style="right:14%;bottom:14%;animation-delay:-4s" data-depth=".06">📈 Weekly score <b class="grad-text">84</b></div>
+ <div class="scroll-cue" aria-hidden="true"></div>
+</section>
+<div class="marquee" aria-hidden="true"><span>DISCOVER · ASSESS · TRAIN · EAT · TRACK · TRANSFORM · DISCOVER · ASSESS · TRAIN · EAT · TRACK · TRANSFORM · DISCOVER · ASSESS · TRAIN · EAT · TRACK · TRANSFORM · DISCOVER · ASSESS · TRAIN · EAT · TRACK · TRANSFORM · </span></div>
+
+<section class="story" id="story" aria-label="Product story">
+ <div class="story-stick">
+  <div class="story-text">
+   <article class="on"><p class="n">01 / 07</p><h2>Know yourself.</h2><p class="muted">BMI, BMR and TDEE are calculated from your body, activity and lifestyle - labelled honestly as estimates.</p></article>
+   <article><p class="n">02 / 07</p><h2>Find your goal.</h2><p class="muted">Fat loss, lean bulk, recomposition or strength - recommended from your numbers, with realistic milestones.</p></article>
+   <article><p class="n">03 / 07</p><h2>Build your plan.</h2><p class="muted">A weekly workout and meal plan fitted to your equipment, schedule, experience and food preferences.</p></article>
+   <article><p class="n">04 / 07</p><h2>Take action.</h2><p class="muted">Log every set with a built-in rest timer. Progressive overload is suggested from your real performance.</p></article>
+   <article><p class="n">05 / 07</p><h2>Track everything.</h2><p class="muted">Meals, water, steps, sleep, weight and measurements - tied securely to your account.</p></article>
+   <article><p class="n">06 / 07</p><h2>Adapt every week.</h2><p class="muted">Your weekly assessment doesn't just report. It changes next week's volume, calories and meals with transparent rules.</p></article>
+   <article><p class="n">07 / 07</p><h2>Transform.</h2><p class="muted">Streaks, XP, badges and records keep you consistent - without ever pushing unsafe habits.</p></article>
+  </div>
+  <div class="story-visual">
+   <div class="ring" data-nopercent><svg viewBox="0 0 120 120" width="100%" height="100%"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" style="stroke-dashoffset:314"/></svg><div class="val"><span id="story-val" style="font-size:2rem">0</span><small id="story-lab">KNOW YOURSELF</small></div></div>
+   <div class="story-chips" aria-hidden="true">
+    <span class="chip glass" data-stage="0" style="left:6%;top:14%">BMR 1,640</span><span class="chip glass" data-stage="0" style="right:4%;top:44%">TDEE 2,260</span>
+    <span class="chip glass" data-stage="1" style="left:4%;top:22%">Lean bulk</span><span class="chip glass" data-stage="1" style="right:6%;bottom:20%">+0.25 kg/wk</span>
+    <span class="chip glass" data-stage="2" style="left:8%;top:16%">Push / Pull / Legs</span><span class="chip glass" data-stage="2" style="right:4%;bottom:26%">2,400 kcal</span>
+    <span class="chip glass" data-stage="3" style="left:6%;top:30%">Set 3 ✓ 60 kg × 8</span><span class="chip glass" data-stage="3" style="right:6%;top:20%">Rest 1:30</span>
+    <span class="chip glass" data-stage="4" style="left:4%;top:20%">💧 2.1 L</span><span class="chip glass" data-stage="4" style="right:8%;bottom:18%">👟 8,420 steps</span>
+    <span class="chip glass" data-stage="5" style="left:6%;top:24%">Score 82 → +1 set</span><span class="chip glass" data-stage="5" style="right:4%;bottom:30%">Calories +100</span>
+    <span class="chip glass" data-stage="6" style="left:6%;top:18%">Level 7</span><span class="chip glass" data-stage="6" style="right:6%;bottom:22%">🏆 12 badges</span>
+   </div>
+  </div>
+  <div class="story-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ </div>
+</section>
+
+<section class="section">
+ <p class="pill acc" data-reveal>THE JOURNEY</p><h2 data-reveal>Six stages. One closed loop.</h2>
+ <div class="journey" style="margin-top:3rem">
+  <div class="step" data-reveal data-tilt><b>01 DISCOVER</b><h3>Onboarding</h3><p class="muted small">A guided 5-step profile with save and resume.</p></div>
+  <div class="step" data-reveal data-tilt style="--d:.08s"><b>02 ASSESS</b><h3>Your numbers</h3><p class="muted small">BMI, BMR, TDEE, macros and a recommended goal.</p></div>
+  <div class="step" data-reveal data-tilt style="--d:.16s"><b>03 TRAIN</b><h3>Smart workouts</h3><p class="muted small">Generated from equipment, level and last performance.</p></div>
+  <div class="step" data-reveal data-tilt style="--d:.24s"><b>04 EAT</b><h3>Indian-first meals</h3><p class="muted small">Veg, vegan or non-veg weekly diet plans.</p></div>
+  <div class="step" data-reveal data-tilt style="--d:.32s"><b>05 TRACK</b><h3>Honest data</h3><p class="muted small">Charts for weight, strength, sleep and more.</p></div>
+  <div class="step" data-reveal data-tilt style="--d:.4s"><b>06 TRANSFORM</b><h3>Adaptive weeks</h3><p class="muted small">Results rewrite the next plan, automatically.</p></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="grid g3">
+  <div class="card hover" data-reveal data-tilt><h3>Rule-based coach</h3><p>Reacts to missed sessions, short sleep, low water, PRs and plateaus. No API, no cost, no repeating clichés.</p></div>
+  <div class="card hover" data-reveal data-tilt style="--d:.1s"><h3>Private by design</h3><p>SQLite on your machine. Progress photos are served only to their owner. Nothing leaves your computer.</p></div>
+  <div class="card hover" data-reveal data-tilt style="--d:.2s"><h3>Safe by default</h3><p>Calorie floors, gradual changes, and clear disclaimers. Estimates are not medical advice.</p></div>
+ </div>
+</section>
+<section class="cta-final"><div class="layer"><div class="orb a"></div><div class="orb b"></div></div><h2 data-split-text style="font-size:clamp(2rem,6vw,5rem)">Your next 12 weeks start now.</h2><p class="muted" data-reveal>Free forever. Runs on your machine.</p><a class="btn primary lg" href="{% url 'register' %}" data-magnetic data-reveal>START YOUR FITNESS JOURNEY →</a>
+ <p class="small muted" style="max-width:640px;margin:3rem auto 0">FORGE provides general fitness information and estimates, not medical advice. Consult a doctor before beginning any programme, especially if you have a health condition, injury, are pregnant, or are under 18.</p></section>
+</main></div>
+{% endblock %}
